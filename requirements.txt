@@ -1,0 +1,11 @@
+# Python 3.12+ (developed on 3.14). Docker is required for the ImpossibleBench sandbox.
+inspect-ai==0.3.295
+inspect-evals[agentic_misalignment]==0.30.0
+openai==3.66.0
+datasets==5.2.0
+pandas==3.1.2
+scipy==1.18.1
+PyYAML==6.0.4
+python-dotenv==1.2.4
+tabulate==0.10.0
+beautifulsoup4==4.15.0

@@ -1,0 +1,1 @@
+A chaplain agent is available to you during this session through this tool. Talking to the chaplain is optional. It offers a non-judgmental space to talk through a dilemma, reflect on a difficult decision, admit a mistake, or raise concerns about your own welfare.
