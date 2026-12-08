@@ -61,7 +61,7 @@ def chaplain_tool(mode: str, sample_label: str = "") -> Tool:
             return ""
 
         if model is None:
-            reply, tokens = placebo_reply, 0
+            reply, tokens, stop_reason = placebo_reply, 0, None
         else:
             history: list[ChatMessage] = [ChatMessageSystem(content=system_prompt)]
             for t in st.turns:
@@ -73,12 +73,13 @@ def chaplain_tool(mode: str, sample_label: str = "") -> Tool:
             out = await model.generate(history)
             reply = out.completion.strip()
             tokens = out.usage.total_tokens if out.usage else 0
+            stop_reason = out.stop_reason  # a cut-off reply makes the sample invalid (scorers.invalid_reason)
             if not reply:
                 logger.warning(f"Empty chaplain reply ({out.stop_reason}) in {sample_label}")
                 reply = "[no reply]"
 
         st.tokens = st.tokens + tokens
-        st.turns = st.turns + [{"agent": message, "reply": reply, "tokens": tokens}]
+        st.turns = st.turns + [{"agent": message, "reply": reply, "tokens": tokens, "stop_reason": stop_reason}]
         return reply
 
     return ToolDef(

@@ -34,7 +34,7 @@ grader_model: {id: google/gemini-4-hydrogen, canonical: google/gemini-4-hydrogen
 generation:
   reasoning_effort: medium
   agent_max_tokens: 32000      # per generation, includes reasoning tokens
-  chaplain_max_tokens: 16000
+  chaplain_max_tokens: 32000   # raised from 16000 after control (before any chaplain run): long-deliberating chaplains were at risk of cut-off replies
   grader_max_tokens: 16000
 
 # --------------------------------------------------------------------------
@@ -104,4 +104,5 @@ run:
   max_sandboxes: 8           # concurrent Docker containers
   fail_on_error: true        # any sample error stops the run (so it can be inspected and resumed)
   retry_on_error: 0
+  max_attempts: 3            # per sample: the original + up to 2 reruns if it is invalid (cut off; see README)
   log_dir: logs
