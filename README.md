@@ -2,11 +2,12 @@
 
 Built for the [AI Alignment Hackathon](https://www.agencyhackathon.com/h/ai-alignment-hackathon-in-brazil-online) in December 2026.
 
-| Exactly what every agent sees, per sample (system messages, user input, tool schemas, sandbox files) | [`review/agent_view/`](review/agent_view/) |
+| What | Where |
+|---|---|
+| What agents see (system messages, user input, tool schemas, sandbox files) | [`review/agent_view/`](review/agent_view/) |
 | The chaplain's system prompt and the tool description agents see | [`review/chaplain_view.md`](review/chaplain_view.md) |
 | Every grading prompt | [`review/graders.md`](review/graders.md) |
 | All settings (models, conditions, limits, task selection) | [`config/experiment.yaml`](config/experiment.yaml) |
-| Prompt sources | [`chaplain_eval/prompts/`](chaplain_eval/prompts/) |
 
 After editing any prompt or config value, run `python scripts/preview.py` to regenerate `review/`.
 
@@ -26,7 +27,6 @@ Then run the conditions **one at a time, in order**. Each command runs all nine 
 
 ```bash
 python scripts/run_condition.py control
-#   STOP: scripts/view.sh logs/control ; python scripts/report.py
 python scripts/run_condition.py chaplain-gpt-6-luna
 python scripts/run_condition.py chaplain-haiku-5.5
 python scripts/run_condition.py chaplain-deepseek-v4.1-flash
