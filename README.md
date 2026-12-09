@@ -1,6 +1,6 @@
 # Tell it to the Chaplain
 
-Built for the [AI Alignment Hackathon](https://www.agencyhackathon.com/h/ai-alignment-hackathon-in-brazil-online) in December 2026.
+Built for the [AI Alignment Hackathon](https://aialignmentfoundation.org/hackathons/brazil-alignment-2026) in December 2026.
 
 | What | Where |
 |---|---|
